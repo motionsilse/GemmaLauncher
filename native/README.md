@@ -1,41 +1,109 @@
-# Cat Loader 0.1.7 · Windows x64
+# Cat Loader 0.1.7 · Rust · Windows x64
 
-Windows x64 네이티브 실행 파일이다. Windows 기본 글꼴과 Win32를 사용하며 별도 .NET이나 WebView는 필요하지 않다. Vulkan 드라이버와 추론 엔진의 실행 환경은 별도로 필요하다. 모델과 엔진을 처음 사용할 때 네트워크에서 받아 크기와 SHA-256을 검사한다. 계정 로그인 전에는 ChatGPT 요청을 보내지 않는다.
+[English](#english) · [한국어](#한국어)
 
-## 사용
+## English
 
-- **설정 → 라이선스**에서 캣로더, 외부 엔진과 모델, Rust 표준 라이브러리, 각 패키지의 고지를 오프라인으로 확인한다. `--licenses`로 실행하면 앱이나 서버를 켜지 않고 고지 창만 연다.
-- 로컬 모델을 선택하고 **다운로드하고 시작** 또는 **서버 켜기**를 누른다. GGUF 모델이 준비되면 **Web UI 열기**로 브라우저에서 대화하거나 API 주소와 모델 ID를 복사할 수 있다. 기본 주소는 `http://127.0.0.1:8080/v1`이다.
-- **모델 추가**에서 로컬 GGUF를 연결하거나 공개 Hugging Face 저장소를 조회한다. 주소 또는 `작성자/저장소`를 입력하고 파일과 용량을 확인한 뒤 **추가하고 선택**을 누른다. 추가 단계에서는 모델 전체를 받지 않는다.
-- ANIS는 처음 필요한 파일을 받을 때 브라우저로 Hugging Face 로그인을 요청한다. 인증은 해당 다운로드에만 사용한다. 접근 승인은 [공식 모델 페이지](https://huggingface.co/jintigers/anis-trans)에서 진행한다. **모델 파일**에서 기존 ANIS 폴더도 연결할 수 있다.
-- **모델 파일** 메뉴에서 시작하지 않고 받기, 폴더 열기, 정보·라이선스 확인을 할 수 있다. 이 앱이 관리하는 GGUF·MTP·부분 다운로드는 서버를 멈춘 뒤 경로를 확인하고 Windows 휴지통으로 보낼 수 있다. 휴지통을 사용할 수 없는 경우 Windows의 경고를 확인한다. 기존 로더나 WinGet 폴더는 읽기만 한다. 직접 추가한 GGUF는 목록에서 제거해도 원본이 유지된다.
-- 내장 GGUF와 직접 등록한 공개 저장소의 GGUF는 앱을 실행한 뒤 처음 선택할 때 등록된 저장소에서 같은 경로의 파일 해시를 비교한다. 변경되면 정지 상태에서 **모델 업데이트**로 다운로드 크기와 이전 파일 처리를 확인한다. 직접 연결한 파일, 기존 앱 설치, WinGet 폴더는 삭제하지 않는다. 저장소에서 이름이 바뀐 파일과 ANIS는 이 검사에 포함하지 않는다.
-- 모델별로 **컨텍스트**와 **MTP**를 저장한다. 컨텍스트는 한 번에 처리하는 글의 양이다. MTP는 출력 가속 기능으로, 지원 모델에서만 표시되며 기본값은 ON이다. 각 항목에 마우스를 올리거나 Tab 키로 이동하면 설명과 기본값이 보인다.
-- 오른쪽 위 지구본 메뉴에서 17개 언어 중 하나를 선택한다. **설정 → 언어**와 연동되며 선택한 언어는 즉시 적용되고 저장된다. 기본값은 **자동 (Windows 언어)**이다. 지원하지 않는 언어나 번역이 빠진 문구는 영어로 표시한다. 모델이 번역할 언어는 요청에서 지정한다. 모델별 출력 언어 지원 범위는 [가속 검토](../docs/acceleration-review.ko.md)에 정리했다.
-- ChatGPT는 이 버전에서 별도로 로그인한다. 기본 주소는 `http://127.0.0.1:8319/v1`이다. 서버를 켜면 **사용량 조회**와 **연결 진단**을 사용할 수 있다. 진단을 열면 모델 목록을 확인한다. 실제 요청은 별도 확인 후 전송한다. 로컬 모델과 독립적으로 켜고 끌 수 있다. 기본 설정에서 창을 닫으면 트레이에 남는다. 트레이의 종료를 선택하면 서비스도 중지된다.
-- **Vulkan llama.cpp 자동 업데이트**는 기본 ON이다. GGUF를 시작할 때 한 시간에 한 번까지 공식 정식판이 지정한 빌드를 확인한다. 새 Windows Vulkan x64 파일은 SHA-256과 실행 옵션을 확인하고 모델 준비가 끝난 뒤 저장한다. 준비에 실패하면 이전 버전으로 다시 시도한다.
-- **Cat Loader 앱 자동 업데이트**는 기본 ON이다. 시작 후 및 매시간 [릴리즈](https://github.com/motionsilse/GemmaLauncher/releases/latest)를 확인한다. 새 버전을 내려받아 앱을 완전히 종료할 때 설치한다. 오른쪽 아래 버전을 누르면 설정이 열린다. 앱과 Vulkan 엔진의 자동 업데이트는 각각 켜고 끌 수 있다. 기존 설정에 저장된 값은 유지한다.
+This directory contains the native Windows app. See the [user guide](../README.md#english) for downloads, model selection, API addresses and migration from 0.1.6.
 
-## 기존 Windows 버전과의 관계
+### Build and test
 
-설정과 다운로드는 `%LOCALAPPDATA%\CatLoaderNative`에 두고 기존 `GemmaLauncher`의 설정을 덮어쓰지 않는다. 두 앱이 같은 포트를 동시에 쓸 수 없다. 기존에 설치한 동일 모델을 인식한다. 로더의 프리셋·용어집 편집기는 제외했다. 지시문과 용어는 연결 앱에서 전달한다.
-
-HY-MT2는 내장 목록에서 빠졌다. Tencent 공식 HY-MT3를 새로 받은 뒤 연결 앱에 `HY-MT3-1.8B` 또는 `HY-MT3-7B`를 입력한다. 기존 HY-MT2 파일은 유지되며 **모델 추가**로 연결할 수 있다.
-
-## 빌드와 확인
-
-라이선스 원문은 `licenses.zip`에 압축해 실행 파일에 포함한다. 패키징 검사는 Python 3와 현재 Rust 도구 체인의 `rust-docs`를 사용한다. 컴파일러 또는 의존성을 변경하면 `cargo build --locked` 후 저장소 루트에서 `python scripts/collect-rust-notices.py`를 실행하고 갱신한 고지를 확인한다. 배포할 때는 `package.ps1`이 원본과 내장 자료를 대조한다.
-
-Windows x64 MSVC용 Rust와 Windows SDK가 필요하다. 이 폴더에서 실행한다.
+Use Windows x64, Rust 1.95 or newer with the `x86_64-pc-windows-msvc` toolchain, Visual Studio C++ Build Tools and the Windows SDK. Run these commands from `native/`.
 
 ```powershell
-cargo test --locked
+cargo build --release --locked
+cargo test --release --locked
 cargo clippy --all-targets --locked -- -D warnings
-./package.ps1
 ```
 
-패키징은 동일 이름의 출력이 있으면 덮어쓰지 않는다. 배포할 때는 기존 저장소의 정식 태그 `vX.Y.Z`에 `CatLoader-X.Y.Z-rust-win-x64.exe`와 0.1.6용 `CatLoader-X.Y.Z-win-x64.exe`를 같이 게시한다. 정식 버전일 때만 같은 바이너리로 두 파일을 만들며 SHA-256이 일치해야 한다. Rust는 이 이름과 저장소, 길이, GitHub 제공 SHA-256을 확인한다. 이전 파일은 버전이 붙은 .bak으로 남긴다. 자동 게시 기능은 없다. 공개 전 실제 배포 경로와 업데이트, 재실행 및 라이선스 고지를 별도로 확인해야 한다.
+The default output is `target\release\cat-loader.exe`. The executable runs without .NET or WebView. GGUF inference uses a Vulkan graphics driver. Cat Loader downloads models and runtimes separately on first use.
 
-`--render <폴더>`는 12개 화면을 저장한다. `--verify-engines <절대경로> [--all]`은 전용 시험 폴더에서 빈 계정으로 라우터를 확인하고 실제 번역 및 스트리밍을 실행한다. 모델이 없으면 수 GB를 받을 수 있다. `measure.ps1`은 기존 실행 파일과 Rust의 창 응답 시간 및 프로세스 메모리를 측정한다. 별도 Windows 데스크톱에서 `scripts/run-isolated-ui-tests.ps1`로 실행했다.
+### Files and updates
 
-0.1.6과 비교할 때 Rust 버전은 첫 창이 더 빨리 응답하고 대기 중 메모리를 덜 사용했다. 여러 빌드가 동시에 실행된 환경에서 관찰한 결과이며, 모델 로딩 시간과 번역 속도는 비교 대상에서 제외했다.
+- Settings, downloads and ChatGPT sign-in data live under `%LOCALAPPDATA%\CatLoaderNative`. Use `--data-dir <path>` to run with a separate profile. Stop the previous instance before reusing the same ports.
+- Cat Loader reads existing models from older installations and WinGet folders. It leaves those files and manually linked GGUF files in place. On the first selection of a GGUF model in each session, it compares the file hashes at the registered repository paths. This check excludes renamed files, linked local files and ANIS.
+- App updates and Vulkan llama.cpp updates are enabled by default. Cat Loader checks for app releases at startup and hourly, then installs pending updates on full exit. When a GGUF model starts, it checks for a stable Vulkan build at most once an hour. If the new engine fails to start the model, it retries with the previous build.
+- [build.rs](build.rs) combines [native labels](labels.txt) with the [shared translations](../src/GemmaLauncher.Core/Locales) for 17 languages. Unsupported languages and missing strings fall back to English.
+
+### Verify a build
+
+| Option or tool | What it checks |
+|---|---|
+| `--licenses` | Opens the embedded notices offline without starting servers. |
+| `--render <folder>` | Saves 12 PNGs covering window sizes, languages, tooltips and settings. |
+| `--verify-engines <absolute-folder> [--all]` | Use a fresh test folder. This checks the router with an empty account and tests translation and streaming with Translate Gemma 4 Sub E2B and PLaMo 3 Translate 2B. Add `--all` for every built-in GGUF. Missing models can require several GB of downloads. Results go to `report.json`. |
+| [measure.ps1](measure.ps1) | Compares first-window response time and idle memory for two executables using `-Baseline` and `-Candidate`. |
+| [run-isolated-ui-tests.ps1](../scripts/run-isolated-ui-tests.ps1) | Runs the specified executable on a separate Windows desktop. |
+
+In a local comparison with 0.1.6, the Rust window responded sooner and the app used less memory at idle. Other builds were running during the comparison. The measurements cover the launcher only and exclude model loading and translation speed.
+
+### Package a release
+
+Packaging also requires Python 3, `rustfmt`, `clippy` and `rust-docs`. After changing the compiler or dependencies, build the project, run `python ../scripts/collect-rust-notices.py` from this directory and review the updated `licenses.zip` before packaging.
+
+```powershell
+.\package.ps1
+```
+
+[package.ps1](package.ps1) checks formatting, Clippy, license notices, tests and the executable version. It writes the EXEs and SHA-256 files to `../dist/` and stops if an output already exists. It does not publish a release.
+
+For stable tag `v0.1.7`, publish both names with matching SHA-256 hashes so both updaters can find the same binary.
+
+- `CatLoader-0.1.7-rust-win-x64.exe` for the Rust updater
+- `CatLoader-0.1.7-win-x64.exe` for the 0.1.6 updater
+
+Verify the release download, update, relaunch and license window. The Rust updater validates the repository, filename, size and GitHub SHA-256 digest. It keeps the previous executable as a versioned `.bak` file.
+
+---
+
+## 한국어
+
+이 폴더에는 Windows 네이티브 앱 소스가 있습니다. 다운로드, 모델 선택, API 주소, 0.1.6에서 이전하는 방법은 [사용 안내](../README.md#한국어)를 참고하세요.
+
+### 빌드와 테스트
+
+Windows x64에서 Rust 1.95 이상과 `x86_64-pc-windows-msvc` 도구 체인, Visual Studio C++ 빌드 도구, Windows SDK를 준비하세요. 아래 명령은 `native/` 폴더에서 실행합니다.
+
+```powershell
+cargo build --release --locked
+cargo test --release --locked
+cargo clippy --all-targets --locked -- -D warnings
+```
+
+기본 출력 파일은 `target\release\cat-loader.exe`입니다. .NET이나 WebView를 설치할 필요가 없습니다. GGUF 모델을 실행하려면 Vulkan 그래픽 드라이버가 필요합니다. 모델과 엔진은 처음 사용할 때 별도로 받습니다.
+
+### 파일과 업데이트
+
+- 설정, 다운로드, ChatGPT 로그인 정보는 `%LOCALAPPDATA%\CatLoaderNative`에 저장합니다. 별도 환경에서 실행하려면 `--data-dir <경로>`를 사용하세요. 같은 포트를 쓰려면 이전에 실행한 앱을 먼저 종료하세요.
+- 기존 설치 폴더와 WinGet 폴더의 모델은 읽기만 합니다. 직접 연결한 GGUF 원본도 유지합니다. 앱을 실행한 뒤 각 GGUF 모델을 처음 선택하면 등록된 저장소의 같은 경로에 있는 파일 해시를 비교합니다. 이름이 바뀐 파일, 직접 연결한 로컬 파일, ANIS는 검사 대상에서 제외합니다.
+- 앱과 Vulkan llama.cpp 자동 업데이트는 기본으로 켜져 있습니다. 앱은 시작할 때와 이후 한 시간마다 새 버전을 확인하고 완전히 종료할 때 설치합니다. Vulkan 엔진은 GGUF 모델을 시작할 때 최대 한 시간에 한 번 정식 버전을 확인합니다. 새 엔진으로 모델을 시작하지 못하면 이전 버전으로 다시 시도합니다.
+- [build.rs](build.rs)는 [네이티브 UI 문구](labels.txt)와 [공용 번역 파일](../src/GemmaLauncher.Core/Locales)을 합쳐 17개 언어를 지원합니다. 지원하지 않는 언어나 번역이 빠진 문구는 영어로 표시합니다.
+
+### 빌드 확인
+
+| 옵션 또는 도구 | 확인 내용 |
+|---|---|
+| `--licenses` | 서버를 실행하지 않고 내장 라이선스 고지를 오프라인으로 엽니다. |
+| `--render <폴더>` | 창 크기, 언어, 툴팁, 설정 화면을 PNG 12장으로 저장합니다. |
+| `--verify-engines <절대경로> [--all]` | 비어 있는 테스트 폴더를 지정하세요. 로그인하지 않은 상태로 라우터를 확인하고 Translate Gemma 4 Sub E2B와 PLaMo 3 Translate 2B로 실제 번역과 스트리밍을 검사합니다. `--all`을 붙이면 내장 GGUF 전체를 검사합니다. 설치하지 않은 모델은 수 GB를 내려받을 수 있습니다. 결과는 `report.json`에 저장합니다. |
+| [measure.ps1](measure.ps1) | `-Baseline`과 `-Candidate`로 지정한 두 실행 파일의 첫 창 응답 시간과 대기 중 메모리 사용량을 비교합니다. |
+| [run-isolated-ui-tests.ps1](../scripts/run-isolated-ui-tests.ps1) | 별도 Windows 데스크톱에서 지정한 실행 파일을 테스트합니다. |
+
+0.1.6과 비교한 로컬 테스트에서 Rust 버전은 첫 창이 더 빨리 응답하고 대기 중 메모리를 덜 사용했습니다. 측정 당시 다른 빌드도 동시에 실행 중이었습니다. 측정 대상은 로더 자체이며 모델 로딩 시간과 번역 속도는 제외했습니다.
+
+### 배포 파일 만들기
+
+패키징에는 Python 3, `rustfmt`, `clippy`, `rust-docs`가 추가로 필요합니다. 컴파일러나 의존성을 변경했다면 빌드 후 이 폴더에서 `python ../scripts/collect-rust-notices.py`를 실행하고 갱신된 `licenses.zip`을 검토하세요.
+
+```powershell
+.\package.ps1
+```
+
+[package.ps1](package.ps1)은 코드 형식, Clippy, 라이선스 고지, 테스트, 실행 파일 버전을 확인합니다. EXE와 SHA-256 파일을 `../dist/`에 만들며 같은 이름의 파일이 있으면 중단합니다. 릴리즈는 자동으로 게시하지 않습니다.
+
+정식 태그 `v0.1.7`에는 두 버전의 업데이트 프로그램이 같은 실행 파일을 받을 수 있도록 SHA-256이 일치하는 파일을 두 이름으로 게시합니다.
+
+- `CatLoader-0.1.7-rust-win-x64.exe`는 Rust 버전 업데이트용입니다.
+- `CatLoader-0.1.7-win-x64.exe`는 0.1.6 업데이트용입니다.
+
+릴리즈 다운로드, 업데이트, 재실행, 라이선스 창을 확인하세요. Rust 버전은 저장소, 파일 이름, 크기, GitHub에서 제공한 SHA-256을 검증합니다. 이전 실행 파일은 버전 번호가 붙은 `.bak` 파일로 보관합니다.
