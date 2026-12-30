@@ -15,7 +15,7 @@ public static partial class Program
     {
         var catalog = BundledResources.LoadCatalog();
         var folder = Path.Combine(Root, "artifacts/first-download-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..6]);
-        var paths = new LauncherPaths(folder); var settings = new LauncherSettings { LanguagePreference = "ko", SelectedModelId = "hy-mt2-1.8b-q4-k-m" };
+        var paths = new LauncherPaths(folder); var settings = new LauncherSettings { LanguagePreference = "ko", SelectedModelId = "hy-mt3-1.8b-q4-k-m" };
         var store = new SettingsStore(paths);
         using var listener = new TcpListener(System.Net.IPAddress.Loopback, 0); listener.Start(); var port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port; listener.Stop();
         using var installer = new InstallationService(paths, modelFiles: settings.ModelFiles, discoverExistingModels: false);

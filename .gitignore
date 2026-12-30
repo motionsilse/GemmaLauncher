@@ -7,3 +7,4 @@ artifacts/
 *.user
 __pycache__/
 .vs/
+native/target/

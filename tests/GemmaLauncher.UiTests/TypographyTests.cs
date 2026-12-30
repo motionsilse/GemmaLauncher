@@ -13,7 +13,7 @@ public static partial class Program
         using var largest = new Font("Segoe UI", 23f);
         using var form = new Form { Font = normal, ClientSize = new(420, 240) };
         using var list = new ModelChoiceList();
-        list.Items.Add(new ModelPresentation(BundledResources.LoadCatalog().Models.Single(m => m.Id == "hy-mt2-1.8b-q4-k-m")));
+        list.Items.Add(new ModelPresentation(BundledResources.LoadCatalog().Models.Single(m => m.Id == "hy-mt3-1.8b-q4-k-m")));
         form.Controls.Add(list); form.Show(); await Task.Delay(30);
         var first = MeasureInk();
         form.Font = enlarged; await Task.Delay(30); var second = MeasureInk();

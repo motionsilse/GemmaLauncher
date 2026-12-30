@@ -52,8 +52,8 @@ Windows에서 모델을 선택하고 실행해 다른 앱에 OpenAI 호환 API�
 │                   │ 선택한 모델 이름                │
 │ Gemma E2B         │ 짧은 설명                       │
 │ Gemma E4B         │ 파일 용량 / 메모리 참고          │
-│ HY-MT2 1.8B       │ 제작자 · 출처 · 라이선스         │
-│ HY-MT2 7B         ├─────────────────────────────────┤
+│ HY-MT3 1.8B       │ 제작자 · 출처 · 라이선스         │
+│ HY-MT3 7B         ├─────────────────────────────────┤
 │ Gemma 12B         │ 프롬프트·용어집 [선택] [편집]    │
 │ ANIS (일본어 전용)│ 준비·실행 상태  [다운로드 후 실행]│
 │                   ├─────────────────────────────────┤
@@ -70,8 +70,8 @@ Windows에서 모델을 선택하고 실행해 다른 앱에 OpenAI 호환 API�
 
 1. Translate Gemma 4 Sub · E2B
 2. Translate Gemma 4 Sub · E4B
-3. HY-MT2 · 1.8B
-4. HY-MT2 · 7B
+3. HY-MT3 · 1.8B
+4. HY-MT3 · 7B
 5. Gemma 4 · 12B Heretic StyleTune
 6. ANIS Trans (일본어 전용)
 

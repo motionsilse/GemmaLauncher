@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "Taslağı kaydedin, atın veya düzenlemeye devam edin. Modelin ayar seçimi korunur.",
   "ui.preset.discard": "Değişiklikleri at",
   "ui.preset.deleteTitle": "“{0}” silinsin mi?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "Kopyala",
   "ui.preset.edit": "Düzenle",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

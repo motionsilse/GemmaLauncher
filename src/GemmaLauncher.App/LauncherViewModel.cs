@@ -575,7 +575,15 @@ public sealed partial class LauncherViewModel : ObservableObject, IAsyncDisposab
     {
         var path = Path.Combine(_paths.Root, "catalog.user.json");
         if (!File.Exists(path)) return;
-        try { MergeCatalog(CatalogLoader.Load(path)); }
+        try
+        {
+            var saved = CatalogLoader.Load(path);
+            // Reuse 0.1.6 model registrations without rewriting the file or accepting old runtimes on import.
+            if (saved.Runtime.Version == "b12359" && saved.Runtime.Sha256.Equals(
+                "e8d18c6e4210cca87e7307c2ea78363ac8d158e4e1397358ec96ab70b53a0d5e", StringComparison.OrdinalIgnoreCase))
+                saved = saved with { Runtime = _catalog.Runtime };
+            MergeCatalog(saved);
+        }
         catch (Exception ex) { Note(T("ui.note.catalogReadFailed", ex.Message)); }
     }
     private void MergeCatalog(ModelCatalog extra)

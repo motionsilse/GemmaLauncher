@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "runtime": {
-    "version": "b12359",
-    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12359/llama-b12359-bin-win-vulkan-x64.zip",
-    "bytes": 38090643,
-    "sha256": "e8d18c6e4210cca87e7307c2ea78363ac8d158e4e1397358ec96ab70b53a0d5e",
+    "version": "b13368",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip",
+    "bytes": 30696248,
+    "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07",
     "executableRelativePath": "llama-server.exe"
   },
   "models": [
@@ -302,17 +302,17 @@
       ]
     },
     {
-      "id": "hy-mt2-1.8b-q4-k-m",
-      "displayName": "HY-MT2 · 1.8B",
-      "apiModelId": "HY-MT2-1.8B",
-      "familyId": "hy-mt2",
-      "familyName": "HY-MT2",
+      "id": "hy-mt3-1.8b-q4-k-m",
+      "displayName": "HY-MT3 · 1.8B",
+      "apiModelId": "HY-MT3-1.8B",
+      "familyId": "hy-mt3",
+      "familyName": "HY-MT3",
       "familyOrder": 2,
       "variant": "1.8B",
       "localizationPrefix": "models.hy18",
       "architecture": "hunyuan-dense",
-      "sourceUrl": "https://huggingface.co/unsloth/Hy-MT2-1.8B-GGUF",
-      "licenseUrl": "https://huggingface.co/unsloth/Hy-MT2-1.8B-GGUF/blob/0378cc2780f462f0fd397d0cdd244d2f769de40e/README.md",
+      "sourceUrl": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF",
+      "licenseUrl": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/blob/02969629feae5b30a9c084179517a5de188f8862/LICENSE.txt",
       "profile": {
         "defaultContext": 8192,
         "contextSizes": [
@@ -331,10 +331,10 @@
       "artifacts": [
         {
           "role": "model",
-          "filename": "Hy-MT2-1.8B-Q4_K_M.gguf",
-          "url": "https://huggingface.co/unsloth/Hy-MT2-1.8B-GGUF/resolve/0378cc2780f462f0fd397d0cdd244d2f769de40e/Hy-MT2-1.8B-Q4_K_M.gguf",
-          "bytes": 1133081568,
-          "sha256": "bbabf6dfe43b018525180f693400d3fa467a3d36fc35b08b9b33c8195435fe8d"
+          "filename": "Hy-MT3-1.8B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf",
+          "bytes": 1348432160,
+          "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942"
         }
       ],
       "resources": {
@@ -354,17 +354,17 @@
       ]
     },
     {
-      "id": "hy-mt2-7b-q4-k-m",
-      "displayName": "HY-MT2 · 7B",
-      "apiModelId": "HY-MT2-7B",
-      "familyId": "hy-mt2",
-      "familyName": "HY-MT2",
+      "id": "hy-mt3-7b-q4-k-m",
+      "displayName": "HY-MT3 · 7B",
+      "apiModelId": "HY-MT3-7B",
+      "familyId": "hy-mt3",
+      "familyName": "HY-MT3",
       "familyOrder": 2,
       "variant": "7B",
       "localizationPrefix": "models.hy7",
       "architecture": "hunyuan-dense",
-      "sourceUrl": "https://huggingface.co/unsloth/Hy-MT2-7B-GGUF",
-      "licenseUrl": "https://huggingface.co/unsloth/Hy-MT2-7B-GGUF/blob/818a655121a71debd854df6ae252f94380e28d61/README.md",
+      "sourceUrl": "https://huggingface.co/tencent/Hy-MT3-7B-GGUF",
+      "licenseUrl": "https://huggingface.co/tencent/Hy-MT3-7B-GGUF/blob/4447cb3fa166b0a9b7219fe942a7fa979ac46423/LICENSE.txt",
       "profile": {
         "defaultContext": 8192,
         "contextSizes": [
@@ -383,10 +383,10 @@
       "artifacts": [
         {
           "role": "model",
-          "filename": "Hy-MT2-7B-Q4_K_M.gguf",
-          "url": "https://huggingface.co/unsloth/Hy-MT2-7B-GGUF/resolve/818a655121a71debd854df6ae252f94380e28d61/Hy-MT2-7B-Q4_K_M.gguf",
-          "bytes": 4624650016,
-          "sha256": "bf746b9d01f39ca39e49bca03984f3f7c5d65f6d6ea954f4bc8e46dd2aac1fe5"
+          "filename": "Hy-MT3-7B-Q4_K_M.gguf",
+          "url": "https://huggingface.co/tencent/Hy-MT3-7B-GGUF/resolve/4447cb3fa166b0a9b7219fe942a7fa979ac46423/Hy-MT3-7B-Q4_K_M.gguf",
+          "bytes": 5145531232,
+          "sha256": "e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9"
         }
       ],
       "resources": {
@@ -417,7 +417,7 @@
       "architecture": "plamo3",
       "credit": "Preferred Networks (PFN) · Built with PLaMo",
       "sourceUrl": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF",
-      "licenseUrl": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF/blob/1cf96ae02133958a20074bfdfab76517bb737d00/LICENSE/en",
+      "licenseUrl": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF/blob/437115d67f543bcf630eac1cdc0735f8cdee4b2e/LICENSE/en",
       "profile": {
         "defaultContext": 8192,
         "contextSizes": [
@@ -438,7 +438,7 @@
         {
           "role": "model",
           "filename": "plamo-3-translate-0.8b-Q4_K_M.gguf",
-          "url": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF/resolve/1cf96ae02133958a20074bfdfab76517bb737d00/plamo-3-translate-0.8b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF/resolve/437115d67f543bcf630eac1cdc0735f8cdee4b2e/plamo-3-translate-0.8b-Q4_K_M.gguf",
           "bytes": 573126848,
           "sha256": "70891ec70dc7ab4205745a38307867c2881b99239f20327927633abfe4bc9ec6"
         }
@@ -471,7 +471,7 @@
       "architecture": "plamo3",
       "credit": "Preferred Networks (PFN) · Built with PLaMo",
       "sourceUrl": "https://huggingface.co/pfnet/plamo-3-translate-2b-GGUF",
-      "licenseUrl": "https://huggingface.co/pfnet/plamo-3-translate-2b-GGUF/blob/4f672106b847200bfdc0f6af6c321cd94eba1aed/LICENSE/en",
+      "licenseUrl": "https://huggingface.co/pfnet/plamo-3-translate-2b-GGUF/blob/784723518cc5a92bdca184a79b4b9934c9543b2d/LICENSE/en",
       "profile": {
         "defaultContext": 8192,
         "contextSizes": [
@@ -492,7 +492,7 @@
         {
           "role": "model",
           "filename": "plamo-3-translate-2b-Q4_K_M.gguf",
-          "url": "https://huggingface.co/pfnet/plamo-3-translate-2b-GGUF/resolve/4f672106b847200bfdc0f6af6c321cd94eba1aed/plamo-3-translate-2b-Q4_K_M.gguf",
+          "url": "https://huggingface.co/pfnet/plamo-3-translate-2b-GGUF/resolve/784723518cc5a92bdca184a79b4b9934c9543b2d/plamo-3-translate-2b-Q4_K_M.gguf",
           "bytes": 1807203040,
           "sha256": "1ffd9073afcc70e35ccc942428aa2b73d7aa2b9ea779bf504b775369e0276c13"
         }

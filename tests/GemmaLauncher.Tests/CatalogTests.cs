@@ -43,9 +43,11 @@ public static class CatalogTests
                 throw new Exception("A shared architecture alone must not impose the PLaMo Translate prompt contract.");
         }
         if (catalog.Models[0].Profile.Lazy != "on" || catalog.Models[1].Profile.Lazy != "on" || catalog.Models.Single(model => model.FamilyId == "gemma-creative").Profile.MtpDraftMax != 4) throw new Exception("Model defaults were lost.");
-        foreach (var hy in catalog.Models.Where(model => model.FamilyId == "hy-mt2"))
+        var hyModels = catalog.Models.Where(model => model.FamilyId == "hy-mt3").ToArray();
+        if (hyModels.Length != 2) throw new Exception("Expected two HY-MT3 translation models.");
+        foreach (var hy in hyModels)
             if (hy.Profile.Lazy != "off" || hy.Artifacts.Length != 1 || hy.Profile.MtpDraftMax != 0 || hy.Profile.TopP != .6 || hy.Profile.Temperature != .7 || hy.Profile.RepeatPenalty != 1.05)
-                throw new Exception("HY-MT2 must retain independent translation defaults without MTP.");
+                throw new Exception("HY-MT3 must retain independent translation defaults without MTP.");
         MustReject(catalog with { Models = [catalog.Models[0], catalog.Models[0]] });
         var model = catalog.Models[0];
         MustReject(catalog with { Models = [model with { Artifacts = [model.Artifacts[0] with { Filename = "../escape.gguf" }] }] });

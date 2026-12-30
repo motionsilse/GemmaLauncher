@@ -152,7 +152,7 @@ public static partial class Program
     {
         await using var fixture = new Fixture(); var vm = fixture.ViewModel;
         await UntilAsync(() => !vm.IsBusy);
-        var family = vm.Families.Single(f => f.Name == "HY-MT2");
+        var family = vm.Families.Single(f => f.Name == "HY-MT3");
         using var window = new MainWindow(vm); window.Show(); await Task.Delay(30);
         var selector = Controls(window).OfType<ListBox>().Single(c => c.Name == "RunModelSelector");
         Assert(selector.Items.Count == vm.Models.Count, "All models must be visible before registration.");

@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "บันทึกหรือทิ้งฉบับร่าง หรือแก้ไขต่อ การเลือกการตั้งค่าของโมเดลจะคงเดิม",
   "ui.preset.discard": "ละทิ้งการเปลี่ยนแปลง",
   "ui.preset.deleteTitle": "ลบ “{0}” หรือไม่?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "คัดลอก",
   "ui.preset.edit": "แก้ไข",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

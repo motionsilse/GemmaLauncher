@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "Enregistrez ou abandonnez le brouillon, ou poursuivez la modification. La sélection du modèle est conservée.",
   "ui.preset.discard": "Abandonner les modifications",
   "ui.preset.deleteTitle": "Supprimer « {0} » ?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "Copier",
   "ui.preset.edit": "Modifier",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

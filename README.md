@@ -1,6 +1,21 @@
 # Cat Loader by Drugged Cat
 
-**Cat Loader 0.1.6** adds in-app updates, puts model folder and file deletion controls below the selected model name, and supports starting in the tray when Windows signs in. Download this EXE once when upgrading from 0.1.5 or earlier. Future releases can be installed from the in-app notice. Existing models, settings, and account data stay in their current locations.
+**Cat Loader 0.1.7 · Windows x64** · [사용 및 빌드 방법](native/README.md) · [릴리즈 노트](docs/releases/0.1.7.md)
+
+**0.1.7은 Rust 버전입니다.** 실행 파일 하나로 시작합니다. 앱과 Vulkan llama.cpp 자동 업데이트는 기본으로 켜져 있습니다. 설정은 별도로 저장하며 ChatGPT는 처음 한 번 다시 로그인합니다.
+
+HY-MT2를 쓰셨다면 HY-MT3를 새로 받고, 연결한 앱에서 모델 이름을 `HY-MT3-1.8B` 또는 `HY-MT3-7B`로 바꾸세요. 이전 파일은 그대로 남습니다.
+
+The Rust edition uses its own settings and ChatGPT sign-in. Automatic updates for the app and Vulkan llama.cpp are both on by default.
+
+HY-MT3 replaces HY-MT2 in the built-in list. Download the size you want and set your client to `HY-MT3-1.8B` or `HY-MT3-7B`. Existing files are preserved.
+
+Open **Settings → License** or run the Windows EXE with `--licenses` to read the embedded notices offline. The Rust edition runs without .NET. See [build instructions](native/README.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
+
+<details>
+<summary>Original .NET edition · 기존 .NET 버전 사용법</summary>
+
+**Cat Loader 0.1.7** updates the Windows Vulkan engine to [llama.cpp v1.2.0 (b13368)](https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0) and the ChatGPT router to [CLIProxyAPI v8.1.41](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.41). Each engine downloads and verifies on first use after the upgrade. Existing models, settings and account data stay in their current locations.
 
 Prepare an OpenAI-compatible API for other apps from one small Windows launcher. Choose **Local models** to run a model on your PC, or **ChatGPT connection** to connect a ChatGPT account through the optional proxy engine. Each has its own address, status and stop button.
 
@@ -35,14 +50,14 @@ All ten built-in choices are available before downloading. The first launch sele
 | Translate Gemma 4 Sub · E4B | Translation tuned for tone and expression across several lines | 5.20 GB |
 | Unsloth Gemma 4 QAT · E2B | Short chats and dialogue with lower weight-memory needs | 2.68 GB |
 | Unsloth Gemma 4 QAT · E4B | Contextual dialogue in a 4-bit model trained to preserve accuracy | 4.28 GB |
-| HY-MT2 · 1.8B Q4_K_M | Responsive multilingual translation with a smaller memory footprint | 1.13 GB |
-| HY-MT2 · 7B Q4_K_M | Quality-focused translation of complex sentences and context | 4.62 GB |
+| HY-MT3 · 1.8B Q4_K_M | Responsive multilingual translation with a smaller memory footprint | 1.35 GB |
+| HY-MT3 · 7B Q4_K_M | Quality-focused translation of complex sentences and context | 5.15 GB |
 | Gemma 4 · 12B Heretic StyleTune | Translation, writing, roleplay and natural conversation | 8.30 GB |
 | PLaMo 3 Translate · 0.8B Q4_K_M | Lightweight multilingual translation | 0.57 GB |
 | PLaMo 3 Translate · 2B Q4_K_M | Multilingual translation with more emphasis on quality | 1.81 GB |
 | ANIS Trans (Japanese only) | Specialized Japanese ↔ Korean translation | 0.30 GB |
 
-Translate Gemma 4 Sub is tuned for dialogue and subtitles. Unsloth converts Google's Gemma 4 QAT checkpoints to `UD-Q4_K_XL` GGUF. The 12B model combines uncensored tuning for freer expression with StyleTune for a distinctive voice. Each Gemma choice includes a matching MTP acceleration file. HY-MT2 uses its own translation settings and runs without MTP.
+Translate Gemma 4 Sub is tuned for dialogue and subtitles. Unsloth converts Google's Gemma 4 QAT checkpoints to `UD-Q4_K_XL` GGUF. The 12B model combines uncensored tuning for freer expression with StyleTune for a distinctive voice. Each Gemma choice includes a matching MTP acceleration file. Tencent’s HY-MT3 supports 102 languages and uses the recommended GGUF translation settings.
 
 Selecting a model shows its model storage, recommended free space for first installation, and approximate RAM/VRAM at default settings. GB means one billion bytes; Gemma totals include MTP files. The execution engine downloads separately. Installation space includes a 2 GB allowance for runtime, extraction and caches; connected local files are not copied. Memory references are estimates, not minimum PC specifications or measured guarantees. GPU offload, context, cache and CPU mode change memory use. Live server measurements remain separate. See [estimate basis](docs/model-resource-estimates.md).
 
@@ -90,7 +105,7 @@ Cat Loader uses a public Hugging Face OAuth client with the loopback redirect `h
 
 **Closing or minimizing the window sends it to the tray by default.** Use **Send to tray** in the tray menu to hide the launcher while its connections run. Enable **Start in the tray when Windows starts** in **Settings** to launch the app in the background at sign-in. Choose **Quit completely** when you want to stop both services and exit. Opening the EXE again restores the existing window. One local model runs at a time. Selecting a different model stops the running local server, then selects your choice; choose **Start server** to run it. The ChatGPT connection stays independent. GGUF context and load-option changes take effect with **Apply and restart**.
 
-The launcher checks for a new stable version at startup and hourly. When available, the notice opens the official release page. Downloads show their current step and, when file sizes are known, a percentage and transferred bytes.
+The launcher checks for a new stable version at startup and hourly. Updating from the notice verifies the download, installs the new EXE and restarts the app, stopping both services. If installation fails, you can open the official release page.
 
 Windows display language is selected automatically, with English fallback. The language selector in **Settings** overrides it and remembers your choice. All 17 CatBridge languages are included: English, Korean, Japanese, simplified/traditional Chinese, Spanish, Portuguese, French, German, Filipino, Vietnamese, Russian, Polish, Indonesian, Malay, Turkish and Thai.
 
@@ -116,7 +131,7 @@ Use `--data-dir "D:\GemmaLauncherData" --model-folder "D:\Models"` for custom da
 
 # Cat Loader by Drugged Cat
 
-**Cat Loader 0.1.6**에서 앱 내 업데이트를 지원합니다. 선택한 모델 이름 아래에서 폴더를 열거나 파일을 삭제할 수 있고, Windows에 로그인할 때 Cat Loader를 트레이에서 시작할 수 있습니다. 0.1.5 이하에서는 이번 EXE를 한 번 내려받아 실행하세요. 다음 버전부터는 앱 안에서 설치할 수 있습니다. 모델 파일·설정·계정 데이터는 기존 위치에서 계속 사용합니다.
+**Cat Loader 0.1.7**에서 Windows Vulkan 실행 엔진을 [llama.cpp v1.2.0 (b13368)](https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0)로, ChatGPT 라우터를 [CLIProxyAPI v8.1.41](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.41)로 업데이트했습니다. 업데이트 후 각 기능을 처음 사용할 때 해당 엔진을 내려받아 검증합니다. 모델 파일·설정·계정 데이터는 기존 위치에서 계속 사용합니다.
 
 AI 모델의 설치부터 실행·관리까지, 클릭 한 번으로 시작하세요. 번역·글쓰기·대화에 맞는 모델을 고르면 필요한 파일을 준비하고 서버를 켭니다. **브라우저 대화 화면과 OpenAI 호환 API**를 함께 제공하므로 CatBridge 같은 앱에도 바로 연결할 수 있습니다.
 
@@ -147,14 +162,14 @@ Windows EXE 하나로 시작하고, 원하는 모델을 추가하고, 저장한 
 | Translate Gemma 4 Sub · E4B | 여러 줄에 걸쳐 이어지는 대화의 말투와 표현을 살릴 때 | 5.20 GB |
 | Unsloth Gemma 4 QAT · E2B | 가중치 메모리 부담을 줄이면서 짧은 채팅과 대사를 번역할 때 | 2.68 GB |
 | Unsloth Gemma 4 QAT · E4B | 4비트 모델에서 앞선 대화의 문맥을 참고해 대사를 번역할 때 | 4.28 GB |
-| HY-MT2 · 1.8B Q4_K_M | 메모리 부담을 줄이면서 다국어 번역을 빠르게 사용할 때 | 1.13 GB |
-| HY-MT2 · 7B Q4_K_M | 복잡한 문장과 문맥의 정확성·표현력을 중시할 때 | 4.62 GB |
+| HY-MT3 · 1.8B Q4_K_M | 메모리 부담을 줄이면서 다국어 번역을 빠르게 사용할 때 | 1.35 GB |
+| HY-MT3 · 7B Q4_K_M | 복잡한 문장과 문맥의 정확성·표현력을 중시할 때 | 5.15 GB |
 | Gemma 4 · 12B Heretic StyleTune | 번역, 글쓰기, 롤플레잉과 사람 같은 자연스러운 대화 | 8.30 GB |
 | PLaMo 3 Translate · 0.8B Q4_K_M | 가벼운 다국어 번역 | 0.57 GB |
 | PLaMo 3 Translate · 2B Q4_K_M | 품질을 조금 더 중시하는 다국어 번역 | 1.81 GB |
 | ANIS Trans (일본어 전용) | 일본어 ↔ 한국어에 특화된 번역 | 0.30 GB |
 
-Translate Gemma 4 Sub는 대사와 자막에 맞춰 번역 튜닝을 한 모델입니다. Unsloth는 Google Gemma 4 QAT를 `UD-Q4_K_XL` GGUF로 변환했습니다. 12B에는 무검열 튜닝으로 자유로운 표현을, 스타일 튜닝으로 말투의 개성을 더했습니다. Gemma 모델에는 각각 맞는 MTP 가속용 파일이 포함됩니다. HY-MT2는 별도의 번역 설정을 사용하며 MTP 없이 실행합니다.
+Translate Gemma 4 Sub는 대사와 자막에 맞춰 번역 튜닝을 한 모델입니다. Unsloth는 Google Gemma 4 QAT를 `UD-Q4_K_XL` GGUF로 변환했습니다. 12B에는 무검열 튜닝으로 자유로운 표현을, 스타일 튜닝으로 말투의 개성을 더했습니다. Gemma 모델에는 각각 맞는 MTP 가속용 파일이 포함됩니다. Tencent의 HY-MT3는 102개 언어를 지원하며 공식 GGUF 권장 설정으로 실행합니다.
 
 모델을 선택하면 모델 저장공간, 첫 설치 권장 여유공간과 기본 설정의 RAM·VRAM 추정치를 보여줍니다. GB는 10억 바이트 기준이며 Gemma 용량에는 MTP도 포함됩니다. 설치 여유공간에는 실행환경·압축 해제·캐시용 2 GB를 더하며, 연결한 로컬 파일은 복사하지 않습니다. 메모리 수치는 최소 PC 사양이나 보장된 실측값이 아닙니다. GPU 할당·대화 길이·캐시·CPU 모드에 따라 달라지며 실행 중 실측값은 별도로 표시합니다. [추정 근거](docs/model-resource-estimates.md)를 참고하세요.
 
@@ -213,3 +228,5 @@ Windows 표시 언어를 자동으로 사용하고 지원하지 않는 언어는
 Windows, .NET 10 SDK와 Python 3에서 위의 빌드 명령을 실행합니다. 배포 스크립트는 모델 목록과 17개 언어를 검사하고 `dist`에 단일 EXE와 SHA-256 파일을 만듭니다. 시스템 .NET 10을 사용하며 런타임은 번들하지 않습니다. 런처 라이선스 고지를 포함하고 다른 파일이 없는 폴더에서 패키지와 HTTP 중계를 검증합니다. 화면은 WPF 의존성이 없는 WinForms를 사용하고, 서버 메모리 조회는 실행 화면이 보일 때만 동작합니다. 모델 등록 정보는 `config/launcher-models.json`에 있습니다.
 
 `--data-dir "D:\GemmaLauncherData" --model-folder "D:\Models"`로 저장 위치를 지정하고 `--licenses`로 내장 고지를 엽니다. 런처 소스는 [MIT 라이선스](LICENSE)로 상업적 이용을 포함해 자유롭게 사용·수정·재배포할 수 있습니다. 원래 저작권 표시와 라이선스 문구는 유지해야 합니다. 모델과 구성 요소에는 각각의 [별도 이용 조건](THIRD-PARTY-NOTICES.md)이 적용됩니다.
+
+</details>

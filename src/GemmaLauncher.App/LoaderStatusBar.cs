@@ -32,7 +32,8 @@ internal sealed class LoaderStatusBar : UserControl
         layout.RowStyles.Add(new(SizeType.Percent, 100));
         var row = new FlowLayoutPanel { Dock = DockStyle.Fill, Margin = Padding.Empty, Padding = new(16, 4, 0, 4), WrapContents = true };
         layout.Controls.Add(row, 0, 0);
-        var credit = Ui.Label("by Drugged Cat");
+        var credit = Ui.Label($"by Drugged Cat  ·  v{typeof(App).Assembly.GetName().Version!.ToString(3)}");
+        credit.Name = "LoaderVersion";
         credit.Dock = DockStyle.None;
         credit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         credit.ForeColor = Ui.Muted;

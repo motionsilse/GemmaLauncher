@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "Lưu hoặc bỏ bản nháp, hoặc tiếp tục chỉnh sửa. Lựa chọn cài đặt của mô hình được giữ nguyên.",
   "ui.preset.discard": "Bỏ thay đổi",
   "ui.preset.deleteTitle": "Xóa “{0}”?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "Sao chép",
   "ui.preset.edit": "Chỉnh sửa",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

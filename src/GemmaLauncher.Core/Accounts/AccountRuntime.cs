@@ -3,12 +3,15 @@ namespace GemmaLauncher.Core.Accounts;
 
 public sealed class AccountRuntime(AccountStateStore store, IInstallationService installer)
 {
-    public const string Version = "8.0.66";
-    public const string ExecutableSha256 = "C3275BF0BA5CBC071C5CFD7CA9C1595339E8752457C90E61500F446C661F1077";
+    public const string Version = "8.1.41";
+    public const string ExecutableSha256 = "8E54DDE2292AAC6AB70B31DD664B04F5E22932A87A5ECE1A862C471030CB5073";
     public static RuntimePackage Package => new()
     {
-        Version = Version, Url = "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.0.66/CLIProxyAPI_8.0.66_windows_amd64.zip",
-        Bytes = 25849907, Sha256 = "4d6b0eb1b267c5b19bb3fa1a67cd5f19581601177561d97588a61d12916d5e03", ExecutableRelativePath = "cli-proxy-api.exe"
+        Version = Version,
+        Url = $"https://github.com/router-for-me/CLIProxyAPI/releases/download/v{Version}/CLIProxyAPI_{Version}_windows_amd64.zip",
+        Bytes = 31017354,
+        Sha256 = "d343e7db6ad692ca459605f6c85c46688a322904bae05bc75089ac0815915798",
+        ExecutableRelativePath = "cli-proxy-api.exe"
     };
     public async Task<string> EnsureAsync(IProgress<ConnectionProgress>? progress, CancellationToken ct)
     {
@@ -36,6 +39,6 @@ public sealed class AccountRuntime(AccountStateStore store, IInstallationService
     internal static async Task<bool> MatchesAsync(string path, CancellationToken ct)
     {
         await using var input = File.OpenRead(path);
-        return input.Length == 78193152 && Convert.ToHexString(await SHA256.HashDataAsync(input, ct)) == ExecutableSha256;
+        return input.Length == 92990464 && Convert.ToHexString(await SHA256.HashDataAsync(input, ct)) == ExecutableSha256;
     }
 }

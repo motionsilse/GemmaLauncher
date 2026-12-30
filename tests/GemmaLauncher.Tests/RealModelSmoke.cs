@@ -83,7 +83,7 @@ public static class RealModelSmoke
                         Console.WriteLine($"Completed: {definition.Id}, startup {result.StartupSeconds:0.00}s, both Japanese/Korean directions");
                         continue;
                     }
-                    var isTranslation = definition.FamilyId is "gemma-translation" or "hy-mt2";
+                    var isTranslation = definition.FamilyId is "gemma-translation" or "hy-mt3";
                     var messages = isTranslation
                         ? new[]
                         {

@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "Simpan atau buang draf, atau lanjutkan mengedit. Pilihan pengaturan model tetap dipertahankan.",
   "ui.preset.discard": "Buang perubahan",
   "ui.preset.deleteTitle": "Hapus “{0}”?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "Salin",
   "ui.preset.edit": "Edit",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

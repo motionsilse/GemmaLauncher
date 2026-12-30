@@ -17,10 +17,10 @@
 {
   "schemaVersion": 1,
   "runtime": {
-    "version": "b10795",
-    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b10795/llama-b10795-bin-win-vulkan-x64.zip",
-    "bytes": 35208196,
-    "sha256": "d6f81f2cbbaf457aa4392080a6b8d7675e0cb4ef0163ee26076439dfc956aab4",
+    "version": "b13368",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip",
+    "bytes": 30696248,
+    "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07",
     "executableRelativePath": "llama-server.exe"
   },
   "models": []
@@ -28,6 +28,8 @@
 ```
 
 `models`에는 아래 모델 객체를 하나 이상 넣습니다. 카탈로그는 최대 2 MB, 모델 수는 1~100개입니다. 추가 카탈로그의 `runtime.version`과 `runtime.sha256`은 배포된 기본 카탈로그와 같아야 합니다. `runtime` 전체를 기본 카탈로그에서 복사하세요. 추가 카탈로그로 실행 엔진을 교체하지 않습니다.
+
+0.1.6에서 이미 저장한 `catalog.user.json`은 0.1.7에서 그대로 읽습니다. 파일을 새로 가져올 때는 위의 0.1.7용 `runtime`을 사용하세요.
 
 `engine`을 생략하면 기존과 같이 `llama`로 실행합니다. 임의 실행 명령이나 Python 프로그램을 카탈로그로 등록할 수는 없습니다. `anis`는 런처가 검증한 공식 ANIS 기본 항목 전용이며, 사용자 GGUF 추가 기능과 실행 환경을 공유하지 않습니다.
 

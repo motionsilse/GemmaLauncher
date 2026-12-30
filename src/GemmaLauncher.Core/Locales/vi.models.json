@@ -65,7 +65,7 @@
   "models.anis.name": "ANIS Trans (Japanese only)",
   "models.anis.category": "Japanese ↔ Korean",
   "models.anis.headline": "Translation for Japanese and Korean games",
-  "models.anis.description": "A specialized Japanese ↔ Korean translation model by ANIS. First download requires official access approval.",
+  "models.anis.description": "Mô hình của ANIS chuyên dịch giữa tiếng Nhật và tiếng Hàn. Cần được cấp quyền truy cập trước lần tải đầu tiên.",
   "models.anis.hardwareGuide": "CPU supported; NVIDIA CUDA is optional with automatic CPU fallback.",
   "models.anis.memoryGuide": "CPU memory about 1 GB (author estimate)",
   "models.anis.benefit1": "Loads the model and exposes an OpenAI-compatible API",

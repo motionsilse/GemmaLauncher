@@ -30,6 +30,9 @@ public static partial class Program
                 throw new IOException("Simulated download failure");
             });
         window.Show(); await Task.Delay(50);
+        var version = Controls(window).OfType<Label>().Single(label => label.Name == "LoaderVersion");
+        Assert(version.Visible && version.Text.EndsWith($"v{typeof(LoaderWindow).Assembly.GetName().Version!.ToString(3)}", StringComparison.Ordinal),
+            "The status bar must show the current app version before any update check returns.");
         var update = Controls(window).OfType<Button>().Single(button => button.Name == "UpdateNotice");
         Assert(!update.Visible, "The update notice must stay hidden until a new release is found.");
         available.SetResult(release);

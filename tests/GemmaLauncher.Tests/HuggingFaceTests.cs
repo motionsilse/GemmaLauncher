@@ -50,7 +50,7 @@ public static class HuggingFaceTests
     public static async Task SmokeAsync()
     {
         using var hub = new HuggingFaceModels();
-        foreach (var repository in new[] { "unsloth/Hy-MT2-1.8B-GGUF", "unsloth/Hy-MT2-7B-GGUF" })
+        foreach (var repository in new[] { "tencent/Hy-MT3-1.8B-GGUF", "tencent/Hy-MT3-7B-GGUF" })
         {
             var files = await hub.ListAsync(repository);
             var file = files.Single(item => item.Filename.EndsWith("-Q4_K_M.gguf", StringComparison.Ordinal));

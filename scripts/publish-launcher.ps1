@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$')]
-    [string]$Version = '0.1.6',
+    [string]$Version = '0.1.7',
     [string]$DotnetPath = 'dotnet',
     [string]$PythonPath = 'python',
     [string]$HuggingFaceClientId = $env:CAT_LOADER_HF_CLIENT_ID
@@ -101,6 +101,11 @@ try {
         throw "The packaged application version does not match the release version: $($report.version) != $Version."
     }
     $expectedCatalog = Get-Content -LiteralPath (Get-WorkspacePath 'src/GemmaLauncher.App/Assets/catalog.json') -Raw | ConvertFrom-Json
+    foreach ($field in 'version', 'url', 'bytes', 'sha256', 'executableRelativePath') {
+        if ($report.llamaRuntime.$field -cne $expectedCatalog.runtime.$field) {
+            throw "The packaged llama.cpp runtime differs from the catalog in $field."
+        }
+    }
     $expectedIds = @($expectedCatalog.models.id | Sort-Object)
     if ($report.success -ne $true -or $report.modelCount -ne $expectedIds.Count -or $report.languageCount -ne 17 -or
         @(Compare-Object $expectedIds @($report.modelIds | Sort-Object)).Count -ne 0) {

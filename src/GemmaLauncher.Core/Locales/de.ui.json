@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "Entwurf speichern, verwerfen oder weiter bearbeiten. Die Einstellungswahl des Modells bleibt erhalten.",
   "ui.preset.discard": "Änderungen verwerfen",
   "ui.preset.deleteTitle": "„{0}“ löschen?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "Kopieren",
   "ui.preset.edit": "Bearbeiten",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

@@ -19,7 +19,7 @@ public static partial class Program
         vm.ResolvePresetEdits = () => PresetEditDecision.Discard; vm.PageIndex = 0;
         Assert(vm.Presets.Count == count && fixture.Store.Load().Presets.All(p => p.Name != "Discarded draft"), "Discarding a new draft must leave no stored or registered preset.");
         vm.SelectedPreset = translation;
-        var originalModel = vm.SelectedModel!; var otherModel = vm.Models.First(model => model.Id.StartsWith("hy-mt2"));
+        var originalModel = vm.SelectedModel!; var otherModel = vm.Models.First(model => model.Id.StartsWith("hy-mt3"));
         vm.SelectedModel = otherModel; await UntilAsync(() => !vm.IsBusy); vm.SelectedPreset = translation;
         vm.SelectedModel = originalModel; await UntilAsync(() => !vm.IsBusy); vm.PageIndex = 2;
         Assert(vm.IsPresetShared && vm.PresetScopeLabel.Contains(otherModel.DisplayName), "Editing shared settings must identify the other affected model.");

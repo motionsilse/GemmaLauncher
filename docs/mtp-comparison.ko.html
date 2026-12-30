@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cat Loader · MTP 언어별 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;color:#19233b;padding:32px 4%;background:#f8fafc;font:15px/1.6 'Segoe UI','Malgun Gothic',sans-serif}header{display:flex;justify-content:space-between;align-items:center;color:#3659c9;font-weight:650}h1{font-size:clamp(24px,4vw,36px);margin:19px 0 0;letter-spacing:-1px}p{color:#52627c;margin:6px 0 19px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}button{cursor:pointer;border:0;color:inherit;font:inherit;background:transparent}nav button{padding:7px 15px;background:#e7edf6;border-radius:7px;font-weight:600}nav button.sel{color:white;background:#3556d8}section{overflow:auto}table{width:100%;font-size:14px;border-spacing:4px}th{font-weight:600;line-height:1.4;padding:4px;white-space:nowrap}th:first-child{text-align:left}td{padding:0;width:17%}td button{display:block;font-variant-numeric:tabular-nums;width:100%;min-width:90px;border-radius:5px;padding:4px 0}td button.sel,button:focus-visible{outline:2px solid #2949c0;outline-offset:0}aside{position:sticky;bottom:8px;border-radius:10px;box-shadow:0 2px 13px #18244416;background:white;margin:13px 0;padding:12px 18px;line-height:1.8}small{color:#52627c;font-size:13px}b{color:#233e9c}@media(max-width:660px){body{padding:15px 2%}table{font-size:12px}th:first-child{position:sticky;left:0;background:#f8fafc}nav button{font-size:13px;padding:6px 10px}}
+</style>
+<header>CAT LOADER　/　Vulkan b13368<small>2026.12.30</small></header>
+<h1>번역 언어에 따른 MTP 효과</h1>
+<p>Gemma 4 모델 5종과 출력 언어 17개로 짧은 대사 1,020건을 처리했습니다. 다른 빌드가 함께 실행된 환경에서 얻은 참고값입니다. 표의 수치를 선택하면 측정값을 볼 수 있습니다.</p>
+<nav><button>토큰 생성 속도</button><button>응답 완료 시간</button><button>예측 채택률</button></nav>
+<small id="hint"></small><section><table id="grid"></table></section>
+<aside id="note" aria-live="polite"></aside>
+<small>한 언어당 대사 세 개를 두 차례 비교했습니다. 두 번째에는 MTP를 켜고 끈 순서를 바꿨습니다. 영어 출력에만 일본어 원문을 썼고, 나머지는 영어 원문입니다. 모델을 예열한 뒤 온도 0, 최대 출력 64토큰, 프롬프트 캐시 없이 측정했습니다. 12B의 최대 예측 길이는 4토큰, 나머지는 2토큰입니다. 토큰 속도는 생성 토큰 수 합계를 생성 시간 합계로 나눈 값입니다. 응답 시간은 로컬 HTTP 요청 6건의 중앙값입니다. GPU와 문장, 게임 부하에 따라 달라집니다. 이 표는 번역 품질을 평가하지 않습니다.</small>
+<script>
+const values=[{"ko":[236.07,227.24,115.81,101.92,38,124,6,0],"en":[239.69,298.08,87.72,71.75,46,76,6,2],"ja":[231.3,213.14,97.67,98.27,32,124,6,0],"zh-cn":[243.34,237.27,88.02,80.66,32,84,6,0],"zh-tw":[241.31,208.54,82.41,84.56,24,104,6,0],"es":[239.36,299.46,96.19,79.95,58,88,6,2],"pt":[238.23,299.34,98.44,82.68,56,92,6,2],"fr":[238.79,282.37,101.13,94.56,58,108,6,2],"de":[234.45,238.68,106.28,97.23,46,128,6,2],"fil":[232,200.06,129.16,140.28,42,196,6,0],"vi":[228.71,258.85,104.54,91.27,50,112,4,2],"ru":[237.55,220.63,94.27,92.66,34,116,6,0],"pl":[237.8,223.99,102.27,109.88,42,140,6,0],"id":[234.44,295.59,99.32,82.69,52,100,6,2],"ms":[238,250.06,91.69,88.15,40,112,6,2],"tr":[235.34,216.82,101.57,104.7,34,140,4,0],"th":[234.46,218.75,93.31,93.22,32,112,6,0]},{"ko":[154.72,173.18,170.42,161.18,46,124,4,2],"en":[155.19,224.71,140.58,104.31,50,76,6,2],"ja":[155.17,157.9,131.45,127.12,32,108,6,2],"zh-cn":[154.31,181.11,129.56,115.58,34,80,6,2],"zh-tw":[154.84,160.88,130.03,120.91,28,96,4,2],"es":[151.48,204.32,156,129.63,54,104,6,2],"pt":[153.45,201.86,150.08,126.38,52,96,6,2],"fr":[151.68,219.41,161.49,125.06,62,100,6,2],"de":[151.73,185.72,144.16,132.15,44,108,6,2],"fil":[151.16,151.63,191.07,193.49,46,188,4,1],"vi":[151.23,192.94,162.91,127.99,54,112,6,2],"ru":[151.82,163.96,144.94,129.52,38,116,6,2],"pl":[153,173.65,168.61,150.16,52,132,6,2],"id":[152.25,222.06,153.11,122.94,56,92,6,2],"ms":[152.58,193.36,150.87,123.34,50,104,6,2],"tr":[155.52,158.7,152.51,156.93,38,140,6,2],"th":[154.52,196.95,140.11,126.09,46,100,6,2]},{"ko":[247.91,246.56,104.44,106.09,38,116,6,1],"en":[251.52,336.45,91.41,66.22,50,68,6,2],"ja":[247.53,246.48,98.72,97.33,42,112,6,1],"zh-cn":[247.55,312.54,86.49,67.31,42,68,6,2],"zh-tw":[250.9,222.57,85.99,97.75,28,108,6,0],"es":[245.1,328.56,103.84,80.41,60,92,6,2],"pt":[252.95,314.39,101.67,76.09,56,92,6,2],"fr":[251.78,282.96,100.11,89.96,58,108,6,2],"de":[247.87,240.15,100.75,97.78,42,120,6,1],"fil":[239.5,204.98,123.07,127.33,42,180,6,0],"vi":[249.06,237.98,98.5,96.23,42,124,6,0],"ru":[246.56,268.1,93.69,85.15,50,108,4,2],"pl":[249.14,222.61,103.93,107.81,48,132,6,1],"id":[245.74,284.51,96.94,86.09,50,100,6,2],"ms":[246.09,248.28,93.39,90.38,40,116,6,1],"tr":[251.26,211.19,97.34,106.19,32,140,6,0],"th":[248.49,259.5,96.77,86.63,42,108,6,1]},{"ko":[162.08,176.86,161.9,142.24,42,120,6,2],"en":[163.46,256.3,130.85,94.02,50,68,6,2],"ja":[158.37,199.45,138.67,114.41,44,96,6,2],"zh-cn":[165.22,193.51,119.35,110.47,32,76,6,2],"zh-tw":[166.04,155.71,128.62,130.16,24,104,6,0],"es":[163.2,248.37,146.62,109.63,62,88,6,2],"pt":[162.86,216.65,138.72,110.47,50,96,6,2],"fr":[164.47,229.26,142.51,100.82,54,88,6,2],"de":[164.48,203.85,139.74,118.36,44,100,6,2],"fil":[165.57,167.86,178.72,172.8,52,184,4,2],"vi":[166.97,202.51,141.04,119.78,50,112,6,2],"ru":[162.91,160.92,145.66,125.48,30,136,4,0],"pl":[165.18,182.84,158.9,154.94,48,144,4,2],"id":[164.86,232.5,144.7,110.8,56,92,6,2],"ms":[167.15,200.99,135.55,114.49,46,104,4,2],"tr":[162.99,173.21,144.66,140.07,38,136,6,2],"th":[161.33,178.32,140.72,130.37,38,116,6,2]},{"ko":[88.42,72.47,282.33,336.51,50,200,6,0],"en":[89.6,142.35,253.54,174.6,62,80,4,2],"ja":[86.83,96.41,279.89,263.36,62,144,6,2],"zh-cn":[90.32,82.34,224.91,230.69,38,120,6,0],"zh-tw":[90.3,84.97,241.17,247.94,44,128,6,0],"es":[89.31,127.21,272.49,201.17,74,112,6,2],"pt":[88.97,111.03,277.39,236.18,74,128,6,2],"fr":[87.69,105.92,297.81,262.94,74,136,6,2],"de":[87.09,101.37,262.51,260.35,64,128,6,2],"fil":[86.99,70.32,361.9,397.82,72,280,6,0],"vi":[88.18,92.21,293.36,283.83,68,160,6,1],"ru":[86.28,87.24,265.64,244,56,144,6,1],"pl":[86.28,95.92,317.28,311.98,76,176,6,2],"id":[88.7,101.7,288.94,233.53,66,144,6,2],"ms":[88.08,94.88,294.1,282.59,66,160,6,2],"tr":[87.62,101.11,277.95,256.44,72,152,6,2],"th":[88.48,101.1,254.88,230.06,58,128,6,2]}],langs=["한국어","영어","일본어","중국어(간체)","중국어(번체)","스페인어","포르투갈어","프랑스어","독일어","필리핀어","베트남어","러시아어","폴란드어","인도네시아어","말레이어","튀르키예어","태국어"],models=['Sub E2B','Sub E4B','QAT E2B','QAT E4B','StyleTune 12B'],keys=Object.keys(values[0]);
+const grid=document.querySelector('#grid'),hint=document.querySelector('#hint'),note=document.querySelector('#note'),tabs=[...document.querySelectorAll('nav button')];
+let mode=0,idx=0,col=1;
+function show(r,c,b){
+  idx=r;col=c;grid.querySelector('.sel')?.classList.remove('sel');b.classList.add('sel');
+  const [a,d,t,u,n,total,same,wins]=values[c][keys[r]];
+  note.innerHTML='<b>'+langs[r]+'　·　'+models[c]+'</b>　 MTP 끔 → 켬<br>'+a+' → '+d+' tok/s　 ·　'+t+' → '+u+' ms　 ·　예측 '+total+'개 중 '+n+'개 채택<br><small>두 번 중 '+wins+'번 생성 속도 향상　 ·　번역문 완전 일치 '+same+'/6</small>';
+}
+function draw(m){
+  mode=m;tabs.forEach((b,i)=>{b.classList.toggle('sel',i===m);b.setAttribute('aria-pressed',i===m)});
+  hint.textContent=['MTP를 껐을 때가 1.00배입니다. 초록색은 더 빠르고 주황색은 더 느립니다.','초록색은 완료 시간이 줄어든 경우입니다. 음수일수록 응답이 빠릅니다.','보조 모델이 제안한 토큰 중 본 모델이 채택한 비율입니다.'][m];
+  grid.innerHTML='<thead><tr><th>출력 언어</th>'+models.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead>';
+  const body=grid.createTBody();
+  keys.forEach((k,r)=>{
+    const row=body.insertRow(),head=document.createElement('th');head.scope='row';head.textContent=langs[r];row.append(head);
+    values.forEach((v,c)=>{
+      const [a,b,t,u,n,total]=v[k],x=[b/a-1,1-u/t,n/total][m],button=document.createElement('button');
+      button.textContent=m===0?(x+1).toFixed(2)+'×':(m===1&&x<0?'+':'')+((m===1?-100:100)*x).toFixed(1)+'%';
+      const color=m===2?'62,97,210':x>=0?'31,170,133':'231,119,46';
+      button.style.background='rgba('+color+','+Math.min(.46,.045+Math.abs(x)*.79)+')';
+      button.setAttribute('aria-label',langs[r]+' '+models[c]+' '+button.textContent);
+      button.onclick=()=>show(r,c,button); row.insertCell().append(button);
+      if(idx===r&&col===c)show(r,c,button);
+    })
+  })
+}
+tabs.forEach((b,m)=>b.onclick=()=>draw(m));draw(0)
+</script></html>

@@ -90,9 +90,9 @@
   "engine.library.split": "Ce fichier est une partie d’un GGUF fractionné. Choisissez un modèle GGUF en un seul fichier.",
   "engine.anis.accessRequired": "ANIS model access is required. Connect an approved Hugging Face read token.",
   "engine.anis.invalidFile": "The ANIS file failed verification: {0}",
-  "engine.anis.invalidFolder": "This is not a complete, supported ANIS model folder.",
-  "engine.anis.invalidSource": "The official ANIS program package is invalid.",
-  "engine.anis.invalidRuntime": "ANIS runtime settings are invalid.",
+  "engine.anis.invalidFolder": "Le dossier du modèle ANIS est incomplet ou sa version est incompatible.",
+  "engine.anis.invalidSource": "Le paquet officiel d’ANIS est invalide.",
+  "engine.anis.invalidRuntime": "La configuration de l’environnement ANIS est invalide.",
   "engine.anis.runtime": "Preparing the private ANIS execution environment. Python commands are not required.",
   "engine.anis.runtimeFailed": "The ANIS runtime could not be prepared (exit {0}). See anis-prepare.log.",
   "engine.session.memoryFailed": "There is not enough memory to load the model. Adjust the context length or execution device, then run again."

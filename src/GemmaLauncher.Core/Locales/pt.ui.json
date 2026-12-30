@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "Salve ou descarte o rascunho, ou continue editando. A seleção do modelo é mantida.",
   "ui.preset.discard": "Descartar alterações",
   "ui.preset.deleteTitle": "Excluir “{0}”?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "Copiar",
   "ui.preset.edit": "Editar",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

@@ -56,6 +56,8 @@ public static partial class Program
                 await TestResourceGuidesAsync();
                 Console.WriteLine("TestDirectCatalogAsync");
                 await TestDirectCatalogAsync();
+                Console.WriteLine("TestSavedCatalogUpgradeAsync");
+                await TestSavedCatalogUpgradeAsync();
                 Console.WriteLine("TestUnsavedPresetIsNotRegisteredAsync");
                 await TestUnsavedPresetIsNotRegisteredAsync();
                 Console.WriteLine("TestPresetDraftLifecycleAsync");
@@ -154,7 +156,7 @@ public static partial class Program
         vm.EditingPreset = vm.Presets.Single(preset => preset.Id == "creative");
         await CaptureAsync(window, "preset-inactive.png");
         vm.EditingPreset = vm.SelectedPreset;
-        vm.PageIndex = 0; vm.SelectedModel = vm.Models.First(model => model.Id.StartsWith("hy-mt2")); await UntilAsync(() => !vm.IsBusy);
+        vm.PageIndex = 0; vm.SelectedModel = vm.Models.First(model => model.Id.StartsWith("hy-mt3")); await UntilAsync(() => !vm.IsBusy);
         vm.SelectedPreset = vm.Presets.Single(preset => preset.Id == "translation");
         vm.SelectedModel = vm.Models[0]; await UntilAsync(() => !vm.IsBusy); vm.PageIndex = 2;
         await CaptureAsync(window, "preset-shared.png");
@@ -255,6 +257,34 @@ public static partial class Program
             "Package verification must not create model, runtime or settings data alongside its report.");
     }
 
+
+    private static async Task TestSavedCatalogUpgradeAsync()
+    {
+        var bundled = BundledResources.LoadCatalog();
+        var previous = new RuntimePackage
+        {
+            Version = "b12359",
+            Url = "https://github.com/ggml-org/llama.cpp/releases/download/b12359/llama-b12359-bin-win-vulkan-x64.zip",
+            Bytes = 38090643,
+            Sha256 = "e8d18c6e4210cca87e7307c2ea78363ac8d158e4e1397358ec96ab70b53a0d5e"
+        };
+        var model = bundled.Models[0] with { Id = "saved-model", ApiModelId = "saved-model" };
+        var saved = new ModelCatalog { Runtime = previous, Models = [model] };
+        await using var fixture = new Fixture(savedCatalog: saved);
+        var vm = fixture.ViewModel;
+        await UntilAsync(() => !vm.IsBusy);
+        Assert(vm.Models.Any(m => m.Id == model.Id), "Keep models saved by 0.1.6 after updating the Vulkan runtime.");
+        vm.SelectedModel = vm.Models.Single(m => m.Id == model.Id);
+        await UntilAsync(() => !vm.IsBusy);
+        vm.PrimaryCommand.Execute(null);
+        await UntilAsync(() => vm.IsServerRunning && !vm.IsBusy);
+        Assert(fixture.Installer.RequestedRuntime == bundled.Runtime, "A saved model must run on the current bundled runtime.");
+        Assert(CatalogLoader.Load(Path.Combine(fixture.Paths.Root, "catalog.user.json")).Runtime == previous,
+            "Opening an older catalog must leave the original file available for rollback.");
+
+        await using var invalid = new Fixture(savedCatalog: saved with { Runtime = previous with { Sha256 = new string('a', 64) } });
+        Assert(invalid.ViewModel.Models.All(m => m.Id != model.Id), "Do not accept an unknown runtime with the old version label.");
+    }
 
     private static async Task TestRunningContextAndRestartAsync()
     {
@@ -492,7 +522,7 @@ public static partial class Program
         var vm = fixture.ViewModel;
         await UntilAsync(() => !vm.IsBusy);
         var previous = vm.SelectedModel;
-        var candidate = vm.Families.Single(family => family.Name == "HY-MT2").Variants.Last();
+        var candidate = vm.Families.Single(family => family.Name == "HY-MT3").Variants.Last();
         vm.SelectedPreset = vm.Presets.Single(preset => preset.Id == "translation");
         vm.PresetName = "";
         vm.PageIndex = 1;
@@ -510,7 +540,7 @@ public static partial class Program
         Assert(vm.PageIndex == 0 && fixture.Settings.LibraryModelIds.Count(id => id == candidate.Definition.Id) == 1,
             "Reselecting the current model must open Run without duplicate registration.");
         vm.PageIndex = 1;
-        var unregistered = vm.ModelCards.Single(card => card.Definition.Id == "hy-mt2-1.8b-q4-k-m");
+        var unregistered = vm.ModelCards.Single(card => card.Definition.Id == "hy-mt3-1.8b-q4-k-m");
         Directory.CreateDirectory(fixture.Paths.SettingsFile + ".tmp");
         try
         {
@@ -594,8 +624,8 @@ public static partial class Program
         Assert(unsloth.Variants.Select(variant => variant.Variant).SequenceEqual(["E2B", "E4B"]), "Unsloth QAT must expose both sizes.");
         var plamo = vm.Families.Single(family => family.Name == "PLaMo 3 Translate");
         Assert(plamo.Variants.Select(variant => variant.Definition.Variant).SequenceEqual(["0.8B", "2B"]), "PLaMo must expose both sizes.");
-        var hy = vm.Families.Single(family => family.Name == "HY-MT2");
-        Assert(hy.Variants.Count == 2, "HY-MT2 must offer only 1.8B and 7B.");
+        var hy = vm.Families.Single(family => family.Name == "HY-MT3");
+        Assert(hy.Variants.Count == 2, "HY-MT3 must offer only 1.8B and 7B.");
         var lightweightCopy = hy.Selected.Headline;
         hy.Selected = hy.Variants.Last();
         Assert(hy.Selected.Headline != lightweightCopy && hy.Selected.Description.Contains("정확성"), "Variant choice must explain speed/quality, not only storage size.");
@@ -671,9 +701,14 @@ public static partial class Program
         public SettingsStore Store { get; }
         public LauncherViewModel ViewModel { get; }
 
-        public Fixture(bool blockScan = false, bool fresh = false)
+        public Fixture(bool blockScan = false, bool fresh = false, ModelCatalog? savedCatalog = null)
         {
             Paths = new LauncherPaths(Path.Combine(Root, ".superpowers/launcher-ui-tests", Guid.NewGuid().ToString("N")));
+            if (savedCatalog is not null)
+            {
+                Directory.CreateDirectory(Paths.Root);
+                File.WriteAllText(Path.Combine(Paths.Root, "catalog.user.json"), JsonSerializer.Serialize(savedCatalog));
+            }
             var catalog = BundledResources.LoadCatalog();
             if (!fresh) Settings.SelectedModelId = catalog.Models[0].Id;
             Installer = new FakeInstaller(Paths.Root, Settings.ModelFiles);
@@ -709,6 +744,7 @@ public static partial class Program
         }
         public bool Disposed { get; private set; }
         public Exception? NextRuntimeFailure { get; set; }
+        public RuntimePackage? RequestedRuntime { get; private set; }
 
         public async Task<InstalledModel?> FindAsync(ModelDefinition model, CancellationToken cancellationToken = default)
         {
@@ -738,6 +774,7 @@ public static partial class Program
         public async Task<string> EnsureRuntimeAsync(RuntimePackage runtime, IProgress<InstallationProgress>? progress = null, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            RequestedRuntime = runtime;
             if (NextRuntimeFailure is { } failure) { NextRuntimeFailure = null; throw failure; }
             progress?.Report(new("downloading", Localization.T("engine.install.downloading", "fixture-runtime.zip"), 37, 100));
             if (_runtimeDownload is not null) await _runtimeDownload.Task.WaitAsync(cancellationToken);

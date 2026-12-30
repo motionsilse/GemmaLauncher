@@ -111,6 +111,8 @@ public static partial class BundledResources
                 success = true,
                 accountInactive = true,
                 version = AppAssembly.GetName().Version?.ToString(3),
+                llamaRuntime = catalog.Runtime,
+                accountRuntime = Core.Accounts.AccountRuntime.Package,
                 modelCount = catalog.Models.Length,
                 modelIds = catalog.Models.Select(model => model.Id).ToArray(),
                 languageCount,

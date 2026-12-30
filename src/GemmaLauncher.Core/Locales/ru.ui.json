@@ -229,7 +229,7 @@
   "ui.preset.changesHint": "Сохраните или отбросьте черновик либо продолжите редактирование. Выбор настроек модели сохранится.",
   "ui.preset.discard": "Отменить изменения",
   "ui.preset.deleteTitle": "Удалить «{0}»?",
-  "ui.connection.copyValue": "Copy",
+  "ui.connection.copyValue": "Копировать",
   "ui.preset.edit": "Изменить",
   "ui.anis.firstUse": "ANIS Trans · first download",
   "ui.anis.accessHint": "ANIS requires access approval on its official Hugging Face page. Confirm the terms there, then connect a read token from the approved account.",

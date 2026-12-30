@@ -28,6 +28,13 @@ public static partial class AccountTests
             client.DefaultRequestHeaders.Authorization = new("Bearer", host.LocalKey);
             using var management = await client.GetAsync($"http://127.0.0.1:{port}/v0/management/auth-files");
             Assert(management.StatusCode == HttpStatusCode.Unauthorized, "API key cannot access management");
+            var models = await new AccountApi(host.Client).ModelsAsync(default);
+            Assert(models.Count == 0, "A clean runtime must not expose another account's models.");
+            // Validate the sign-in contract locally without opening a browser or submitting credentials.
+            using var login = new HttpRequestMessage(HttpMethod.Get, "codex-auth-url");
+            using var authorization = await AccountApi.SendAsync(host.Management, login, default);
+            AccountAuthorization.Parse(authorization.RootElement.GetProperty("url").GetString() ?? "",
+                authorization.RootElement.GetProperty("state").GetString() ?? "");
             // Attach the actual owned engine to the health monitor without an
             // OAuth account. Only readiness is arranged; exit detection, process
             // cleanup and notifications run through the production classes.
@@ -43,7 +50,7 @@ public static partial class AccountTests
             await connection.StopAsync(default);
             Assert(connection.FailureCode is null,"Explicit cleanup acknowledges actual engine exit");
             Assert(!host.IsRunning, "Owned engine stopped");
-            Console.WriteLine("Official engine download, reuse, API authentication, management isolation, unexpected-exit notification, stop: PASS (no account or inference)");
+            Console.WriteLine("Official engine download, reuse, API authentication, management isolation, model list, sign-in URL, unexpected-exit notification, stop: PASS (no account or inference)");
         }
         finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
     }
