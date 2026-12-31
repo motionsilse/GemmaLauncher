@@ -12,7 +12,7 @@ We rebuilt Cat Loader in Rust using native Windows controls and system fonts. Ve
 
 ### Start your first local model
 
-1. Run `CatLoader-0.1.7-win-x64.exe`. The two EXEs on the release page are identical. You only need one.
+1. Download and run `CatLoader-0.1.7-win-x64.exe`.
 2. Open **Local models**. For game dialogue and subtitles, start with **Translate Gemma 4 Sub · E2B**. Select a model to see its download size and estimated RAM and VRAM use.
 3. Select **Download and start**. If the files are already available, select **Start server**.
 4. Under **Connect an app**, copy the **API address** and **API model** into your app. For a GGUF model, you can also select **Open Web UI** to try it in your browser.
@@ -69,7 +69,7 @@ By default, closing the window leaves Cat Loader in the system tray. Select **Qu
 
 Cat Loader follows your Windows display language. Unsupported languages and missing translations fall back to English. Use the globe menu in the upper-right corner to choose one of 17 languages. Cat Loader remembers your choice. Set the translation target language in the connected app.
 
-**Upgrading from 0.1.6?** Quit the old version from the system tray before starting 0.1.7.
+**Upgrading from 0.1.6?** Select **Update to 0.1.7 and restart** in Cat Loader. If you prefer to download the EXE yourself, quit the old version from the system tray first.
 
 - Cat Loader recognizes existing files for the same models. It stores new settings and downloads in `%LOCALAPPDATA%\CatLoaderNative`. Sign in to ChatGPT again the first time you use it.
 - HY-MT3 replaces HY-MT2. Download the size you want and set your client to `HY-MT3-1.8B` or `HY-MT3-7B`. Your old files stay on disk.
@@ -101,7 +101,7 @@ Cat Loader is released under the [MIT License](LICENSE). Models and runtimes hav
 
 ### 로컬 모델 처음 실행하기
 
-1. `CatLoader-0.1.7-win-x64.exe`를 실행하세요. 릴리즈 페이지의 EXE 두 개는 같은 프로그램입니다. 하나만 받으면 됩니다.
+1. `CatLoader-0.1.7-win-x64.exe`를 내려받아 실행하세요.
 2. **로컬 모델**에서 모델을 선택하세요. 게임 대사와 자막 번역이 목적이라면 **Translate Gemma 4 Sub · E2B**부터 써 보세요. 모델을 선택하면 다운로드 용량과 예상 RAM·VRAM 사용량이 표시됩니다.
 3. **다운로드하고 시작**을 누르세요. 이미 파일이 준비된 모델은 **서버 켜기**를 누르면 됩니다.
 4. **앱 연결**에서 **API 주소**와 **API 모델**을 복사해 사용할 앱에 입력하세요. GGUF 모델은 **Web UI 열기**로 브라우저에서 바로 써 볼 수도 있습니다.
@@ -158,7 +158,7 @@ ChatGPT를 사용하려면 **ChatGPT 연결 → ChatGPT 로그인**을 누르세
 
 캣로더는 Windows 표시 언어를 따릅니다. 지원하지 않는 언어나 번역이 빠진 문구는 영어로 표시합니다. 오른쪽 위 지구본 메뉴에서 17개 언어 중 하나를 선택하면 다음 실행에도 유지됩니다. 번역할 언어는 연결한 앱에서 지정하세요.
 
-**0.1.6에서 업데이트할 때는** 트레이에서 기존 캣로더를 완전히 종료한 뒤 0.1.7을 실행하세요.
+**0.1.6에서는** 캣로더의 **0.1.7 업데이트 및 재시작**을 누르세요. 직접 내려받아 실행할 때는 트레이에서 기존 캣로더를 먼저 완전히 종료하세요.
 
 - 같은 모델의 기존 파일은 자동으로 인식합니다. 새 설정과 다운로드는 `%LOCALAPPDATA%\CatLoaderNative`에 저장합니다. ChatGPT는 처음 한 번 다시 로그인하세요.
 - HY-MT2는 HY-MT3로 교체했습니다. 원하는 크기의 모델을 새로 받고 연결한 앱의 모델 이름을 `HY-MT3-1.8B` 또는 `HY-MT3-7B`로 바꾸세요. 기존 파일은 그대로 남습니다.

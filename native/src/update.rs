@@ -38,7 +38,7 @@ fn parse(v: &Value, current: &str) -> Option<Release> {
     if numbers(version)? < installed || numbers(version)? == installed && !current.contains('-') {
         return None;
     }
-    let file = format!("CatLoader-{version}-rust-win-x64.exe");
+    let file = format!("CatLoader-{version}-win-x64.exe");
     let url = format!("https://github.com/{REPO}/releases/download/v{version}/{file}");
     let asset = v["assets"]
         .as_array()?
@@ -148,10 +148,31 @@ mod tests {
     use super::*;
     use serde_json::json;
     #[test]
-    fn official_rust_releases_only() {
-        let name = "CatLoader-0.1.10-rust-win-x64.exe";
-        let mut v = json!({"tag_name":"v0.1.10","prerelease":false,"draft":false,
-            "assets":[{"name":name,"size":9000,"browser_download_url":format!("https://github.com/{REPO}/releases/download/v0.1.10/{name}"),"digest":format!("sha256:{}","1".repeat(64))}]});
+    fn one_windows_exe_works_across_versions() {
+        let v = release("0.1.7", "CatLoader-0.1.7-win-x64.exe");
+        assert_eq!(parse(&v, "0.1.6").unwrap().version, "0.1.7");
+        assert!(parse(&v, "0.1.7").is_none());
+        let next = release("0.1.8", "CatLoader-0.1.8-win-x64.exe");
+        assert!(parse(&next, "0.1.6").is_some());
+        assert!(parse(&next, "0.1.7").is_some());
+        let other = release("0.1.8", "CatLoader-0.1.8-rust-win-x64.exe");
+        assert!(parse(&other, "0.1.7").is_none());
+    }
+
+    fn release(version: &str, name: &str) -> Value {
+        json!({
+            "tag_name": format!("v{version}"), "prerelease": false, "draft": false,
+            "assets": [{
+                "name": name, "size": 9000,
+                "browser_download_url": format!("https://github.com/{REPO}/releases/download/v{version}/{name}"),
+                "digest": format!("sha256:{}", "1".repeat(64))
+            }]
+        })
+    }
+
+    #[test]
+    fn official_releases_only() {
+        let mut v = release("0.1.10", "CatLoader-0.1.10-win-x64.exe");
         assert!(parse(&v, "0.1.9").is_some());
         assert!(parse(&v, "0.1.10").is_none());
         assert!(parse(&v, "0.2.0").is_none());
@@ -160,7 +181,7 @@ mod tests {
                 "browser_download_url",
                 json!("https://example.org/file.exe"),
             ),
-            ("name", json!("CatLoader-0.1.10-win-x64.exe")),
+            ("name", json!("CatLoader-0.1.10-win-x64.exe.sha256")),
             ("size", json!(0)),
             ("digest", json!("sha256:123")),
         ] {
@@ -168,8 +189,11 @@ mod tests {
             copy["assets"][0][field] = bad;
             assert!(parse(&copy, "0.1.9").is_none());
         }
-        v["prerelease"] = true.into();
-        assert!(parse(&v, VERSION).is_none());
+        for flag in ["draft", "prerelease"] {
+            v[flag] = true.into();
+            assert!(parse(&v, "0.1.9").is_none());
+            v[flag] = false.into();
+        }
     }
 
     #[test]

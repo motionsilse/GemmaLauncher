@@ -45,12 +45,9 @@ Packaging also requires Python 3, `rustfmt`, `clippy` and `rust-docs`. After cha
 .\package.ps1
 ```
 
-[package.ps1](package.ps1) checks formatting, Clippy, license notices, tests and the executable version. It writes the EXEs and SHA-256 files to `../dist/` and stops if an output already exists. It does not publish a release.
+[package.ps1](package.ps1) checks formatting, Clippy, license notices, tests and the executable version. It writes one EXE to `../dist/<version>-win-x64/` and prints its SHA-256 digest. It stops if the output directory already exists. It does not publish a release.
 
-For stable tag `v0.1.7`, publish both names with matching SHA-256 hashes so both updaters can find the same binary.
-
-- `CatLoader-0.1.7-rust-win-x64.exe` for the Rust updater
-- `CatLoader-0.1.7-win-x64.exe` for the 0.1.6 updater
+For each stable tag `v<version>`, upload only `CatLoader-<version>-win-x64.exe`. Keep this exact name for 0.1.6 and all future updates. Verify that the release has one uploaded asset and that GitHub’s SHA-256 matches the build output.
 
 Verify the release download, update, relaunch and license window. The Rust updater validates the repository, filename, size and GitHub SHA-256 digest. It keeps the previous executable as a versioned `.bak` file.
 
@@ -99,11 +96,8 @@ cargo clippy --all-targets --locked -- -D warnings
 .\package.ps1
 ```
 
-[package.ps1](package.ps1)은 코드 형식, Clippy, 라이선스 고지, 테스트, 실행 파일 버전을 확인합니다. EXE와 SHA-256 파일을 `../dist/`에 만들며 같은 이름의 파일이 있으면 중단합니다. 릴리즈는 자동으로 게시하지 않습니다.
+[package.ps1](package.ps1)은 코드 형식, Clippy, 라이선스 고지, 테스트, 실행 파일 버전을 확인합니다. `../dist/<버전>-win-x64/`에 EXE 하나만 만들고 SHA-256은 화면에 표시합니다. 출력 폴더가 이미 있으면 중단합니다. 릴리즈는 자동으로 게시하지 않습니다.
 
-정식 태그 `v0.1.7`에는 두 버전의 업데이트 프로그램이 같은 실행 파일을 받을 수 있도록 SHA-256이 일치하는 파일을 두 이름으로 게시합니다.
-
-- `CatLoader-0.1.7-rust-win-x64.exe`는 Rust 버전 업데이트용입니다.
-- `CatLoader-0.1.7-win-x64.exe`는 0.1.6 업데이트용입니다.
+정식 태그 `v<버전>`에는 `CatLoader-<버전>-win-x64.exe` 하나만 올리세요. 0.1.6과 이후 버전의 업데이트를 위해 이 이름을 유지하세요. 게시 후 업로드한 파일이 하나인지, GitHub의 SHA-256이 빌드 결과와 같은지 확인하세요.
 
 릴리즈 다운로드, 업데이트, 재실행, 라이선스 창을 확인하세요. Rust 버전은 저장소, 파일 이름, 크기, GitHub에서 제공한 SHA-256을 검증합니다. 이전 실행 파일은 버전 번호가 붙은 `.bak` 파일로 보관합니다.

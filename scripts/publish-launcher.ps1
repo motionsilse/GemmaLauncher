@@ -34,10 +34,7 @@ $projectPath = Get-WorkspacePath 'src/GemmaLauncher.App/GemmaLauncher.App.csproj
 $executableName = "CatLoader-$Version-win-x64.exe"
 $distributionPath = Get-WorkspacePath 'dist'
 $releasePath = Get-WorkspacePath "dist/$executableName"
-$checksumPath = Get-WorkspacePath "dist/$executableName.sha256"
-foreach ($targetPath in @($releasePath, $checksumPath)) {
-    if (Test-Path -LiteralPath $targetPath) { throw "Output already exists: $targetPath" }
-}
+if (Test-Path -LiteralPath $releasePath) { throw "Output already exists: $releasePath" }
 
 & $PythonPath (Get-WorkspacePath 'scripts/check-locales.py')
 if ($LASTEXITCODE -ne 0) { throw "Translation validation failed with exit code $LASTEXITCODE." }
@@ -115,7 +112,6 @@ try {
     # Only the verified EXE is distributed. Prior releases and inspection files are preserved.
     Move-Item -LiteralPath (Get-WorkspacePath "$stagingRelativePath/app/CatLoader.exe") -Destination $releasePath
     $hash = (Get-FileHash -LiteralPath $releasePath -Algorithm SHA256).Hash.ToLowerInvariant()
-    [IO.File]::WriteAllText($checksumPath, "$hash  $executableName" + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
     Write-Output "Executable: $releasePath"
     Write-Output "SHA-256: $hash"
 }
